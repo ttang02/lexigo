@@ -8,9 +8,13 @@ Implémentation web du jeu de mots **Lexigo** en français. Trouve un maximum de
 - **Sélection au glissé** (souris / tactile) avec tracé SVG reliant les tuiles, flash de validation et score flottant
 - **Validation serveur** : dictionnaire français chargé en Trie en mémoire, vérification du chemin (adjacence, pas de réutilisation)
 - **Timer 2 min**, score en direct, légende des bonus repliable
+- **Modes de jeu** : Normal (2 min), **Bombe** (60 s), **Défi du jour** (même grille pour tous), **1v1** entre amis et **Entraînement**
+- **Mode Entraînement** : 5 minutes, score jamais envoyé au classement ; l'écran de fin révèle les 12 mots les plus rentables que tu as manqués (côté client uniquement)
 - **Écran de fin animé** : score révélé, rang parmi les joueurs, ghost buttons de navigation
 - **Robot replay** : solution optimale rejouée en surbrillance progressive, mot par mot
-- **Leaderboard persistant** (SQLite, upsert par pseudo)
+- **Leaderboard persistant** (SQLite, upsert par pseudo) avec podium du top 3
+- **PWA** : icônes (any + maskable), apple-touch-icon et image de partage Open Graph
+- **Guide « Comment jouer »** illustré par 5 figures isométriques SVG
 - **Accessibilité** : focus visible, respect de `prefers-reduced-motion`, ARIA sur la grille
 - **Gestion d'erreur réseau** : reconnexion / retry sur les appels API
 
@@ -124,6 +128,19 @@ pnpm --filter server dev        # serveur seul (nodemon)
 pnpm --filter server test       # tests back (Vitest + Supertest)
 pnpm --filter server start      # serveur en production
 ```
+
+## Assets générés
+
+Les icônes et les figures d'aide sont produites par des scripts, pas dessinées à la main : ne modifie
+pas les fichiers de sortie directement, relance le script.
+
+| Commande | Sortie |
+|---|---|
+| `node scripts/generate-icons.mjs` | `client/public/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, `og-image.png` (à partir de `icon.svg`, `icon-maskable.svg`, `og-image.svg`) |
+| `node scripts/build-help-figures.mjs` | `client/public/help/01-tracer.svg` … `05-robots.svg` (guide « Comment jouer », voir `client/public/help/README.md`) |
+
+`generate-icons.mjs` a besoin de [`sharp`](https://sharp.pixelplumbing.com/) : il le cherche d'abord
+dans les dépendances, puis dans le store pnpm. Si besoin, `pnpm add -wD sharp`.
 
 ## Mise en production
 
