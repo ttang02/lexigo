@@ -6,8 +6,8 @@ import { API_BASE } from "../config.js";
 
 const MODES = [
   { id: "normal", label: "Normal" },
-  { id: "bombe", label: "💣 Bombe" },
-  { id: "daily", label: "📅 Défi" },
+  { id: "bombe", label: "Bombe" },
+  { id: "daily", label: "Défi" },
 ];
 
 export function LeaderboardScreen({ onMenu }) {
@@ -52,7 +52,7 @@ export function LeaderboardScreen({ onMenu }) {
           </button>
         ))}
       </div>
-      <Leaderboard rows={rows} />
+      <Leaderboard rows={rows} podium />
       <button
         type="button"
         onClick={onMenu}

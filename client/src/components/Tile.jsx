@@ -14,6 +14,17 @@ const BONUS_BG = {
   TW: "bg-bonus-tw",
 };
 
+// White on orange fails WCAG contrast (~2.8:1): DW uses dark ink instead.
+const BONUS_TEXT = {
+  DL: "text-white",
+  TL: "text-white",
+  DW: "text-[#1A1140]",
+  TW: "text-white",
+};
+
+// "Key" relief: light top edge + darker bottom lip, so tiles read as physical.
+const RELIEF = "shadow-[inset_0_2px_0_rgba(255,255,255,0.14),inset_0_-5px_0_rgba(0,0,0,0.28)]";
+
 const SPRING = { type: "spring", stiffness: 300, damping: 20 };
 
 export const tileVariants = {
@@ -48,9 +59,9 @@ function TileImpl({
       (robotTrailOpacity === 1 ? " ring-2 ring-amber-200" : "");
   } else if (selected) {
     bgClass =
-      "bg-primary text-bg ring-2 ring-accent shadow-[0_0_16px_rgba(139,92,246,0.6)]";
+      "bg-primary text-bg ring-2 ring-accent shadow-[0_0_16px_rgba(139,92,246,0.6),inset_0_-5px_0_rgba(0,0,0,0.22)]";
   } else {
-    bgClass = "bg-surface-2 text-text-base hover:bg-surface";
+    bgClass = `bg-surface-2 text-text-base hover:bg-surface ${RELIEF}`;
   }
 
   let animateProps;
@@ -109,7 +120,7 @@ function TileImpl({
       {bonus && (
         <span
           aria-hidden="true"
-          className={`absolute top-1 right-1 text-[10px] font-bold px-1 py-0.5 rounded-md text-white ${BONUS_BG[bonus]}`}
+          className={`absolute top-1 right-1 text-[11px] leading-none font-bold px-1 py-0.5 rounded-md ${BONUS_TEXT[bonus]} ${BONUS_BG[bonus]}`}
         >
           {bonus}
         </span>

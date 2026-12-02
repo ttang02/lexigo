@@ -11,12 +11,13 @@ import { BonusLegend } from "../components/BonusLegend.jsx";
 import { BotsPanel } from "../components/BotsPanel.jsx";
 import { playClick, playValid, playError } from "../utils/sound.js";
 
-const DURATIONS = { normal: 120_000, bombe: 60_000, daily: 120_000 };
+const DURATIONS = { normal: 120_000, bombe: 60_000, daily: 120_000, training: 300_000 };
 
 export function Game({ onEnd, mode = "normal", onMenu, overrideGrid = null, multiRoomCode = null, multiPlayerId = null }) {
   const DURATION = DURATIONS[mode] ?? DURATIONS.normal;
   const isBombe = mode === "bombe";
   const isDaily = mode === "daily";
+  const isTraining = mode === "training";
 
   const [grid, setGrid] = useState(null);
   const [words, setWords] = useState([]);
@@ -164,13 +165,18 @@ export function Game({ onEnd, mode = "normal", onMenu, overrideGrid = null, mult
                 type="button"
                 onClick={() => { if (window.confirm("Quitter la partie ? Ton score sera perdu.")) onMenu(); }}
                 aria-label="Quitter la partie"
-                className="bg-surface border border-surface-2 w-8 h-8 rounded-lg flex items-center justify-center text-text-muted hover:text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+                className="bg-surface border border-surface-2 w-11 h-11 rounded-lg flex items-center justify-center text-text-muted hover:text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
               >
                 ←
               </button>
             )}
             {isBombe && <span aria-hidden="true" className="text-2xl animate-pulse">💣</span>}
             {isDaily && <span aria-hidden="true" className="text-xl">📅</span>}
+            {isTraining && (
+              <span className="text-xs font-medium uppercase tracking-wider text-text-muted border border-surface-2 rounded-full px-2 py-0.5">
+                Entraînement
+              </span>
+            )}
             <Timer remainingMs={remainingMs} totalMs={DURATION} urgent={isBombe} />
           </div>
           <span className="font-display font-bold text-xl text-primary tabular-nums">
