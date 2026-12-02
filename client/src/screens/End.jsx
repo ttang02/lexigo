@@ -32,7 +32,7 @@ function buildShareText({ score, rank, playerTotal, botsBeaten, botsTotal, words
   const rankLine = playerTotal != null ? `🏆 Rang #${rank} sur ${playerTotal}` : `🏆 Rang #${rank}`;
 
   return [
-    "🔤 Ruzzle",
+    "🔤 Lexigo",
     `${score} pts`,
     rankLine,
     botsLine,
@@ -44,7 +44,7 @@ function buildShareText({ score, rank, playerTotal, botsBeaten, botsTotal, words
 }
 
 // --- Post-game stats panel ---
-function StatsPanel({ words, solutions, finalScore, rank, playerTotal, botsBeaten, botsTotal }) {
+function StatsPanel({ words, solutions, finalScore, rank, playerTotal, botsBeaten, botsTotal, showShare = true, missedLimit = 3 }) {
   const [copied, setCopied] = useState(false);
   const found = words.length;
   const total = solutions?.length;
@@ -54,7 +54,7 @@ function StatsPanel({ words, solutions, finalScore, rank, playerTotal, botsBeate
   // Top 3 missed words by score
   const foundSet = new Set(words.map((w) => w.word));
   const missed = solutions
-    ? solutions.filter((s) => !foundSet.has(s.word)).sort((a, b) => b.score - a.score).slice(0, 3)
+    ? solutions.filter((s) => !foundSet.has(s.word)).sort((a, b) => b.score - a.score).slice(0, missedLimit)
     : [];
 
   async function handleShare() {
@@ -107,13 +107,41 @@ function StatsPanel({ words, solutions, finalScore, rank, playerTotal, botsBeate
       )}
 
       {/* Share button */}
-      <button
-        type="button"
-        onClick={handleShare}
-        className="w-full bg-surface-2 hover:bg-surface-2/80 text-text-base px-4 py-2 rounded-lg text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
-      >
-        {copied ? "✅ Copié !" : "📋 Partager mon score"}
-      </button>
+      {showShare && (
+        <button
+          type="button"
+          onClick={handleShare}
+          className="w-full bg-surface-2 hover:bg-surface-2/80 text-text-base px-4 py-2 rounded-lg text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+        >
+          {copied ? "✅ Copié !" : "📋 Partager mon score"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+// --- Training recap: no ranking, shows the best words that were missed ---
+export function TrainingSummary({ total, words, gridId }) {
+  const [solutions, setSolutions] = useState(null);
+  useEffect(() => {
+    if (!gridId) return;
+    const ctrl = new AbortController();
+    fetchSolution(gridId)
+      .then((r) => { if (!ctrl.signal.aborted) setSolutions(r.solutions); })
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, [gridId]);
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-col items-center py-2">
+        <div className="flex items-baseline gap-1">
+          <span className="font-display text-5xl font-bold text-success">{total}</span>
+          <span className="text-text-muted text-sm">pts</span>
+        </div>
+        <p className="text-text-muted text-sm">Entraînement — score non classé</p>
+      </div>
+      <StatsPanel words={words} solutions={solutions} finalScore={total} showShare={false} missedLimit={12} />
     </div>
   );
 }
@@ -174,6 +202,7 @@ export function End({ total, gridId, mode = "normal", bots = [], words = [], onR
     return (
       <div className="flex flex-col gap-4 max-w-md mx-auto">
         {allowSubmit && <EndForm score={total} onSubmit={handleSubmit} />}
+        {!allowSubmit && mode === "training" && <TrainingSummary total={total} words={words} gridId={gridId} />}
         {submitError && (
           <p role="alert" className="text-danger text-sm text-center">{submitError}</p>
         )}

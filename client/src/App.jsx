@@ -9,6 +9,7 @@ import { MultiScreen } from "./screens/MultiScreen.jsx";
 import { HelpButton } from "./components/HelpButton.jsx";
 import { ThemeToggle } from "./components/ThemeToggle.jsx";
 import { SoundToggle } from "./components/SoundToggle.jsx";
+import { AmbientTiles } from "./components/AmbientTiles.jsx";
 
 const SCREEN = { duration: 0.25, ease: [0.22, 1, 0.36, 1] };
 
@@ -48,7 +49,7 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-dvh px-4 py-6 md:py-10 text-text-base">
+    <main className="min-h-dvh px-4 pt-6 pb-24 md:py-10 text-text-base">
       <AnimatePresence mode="wait">
         {screen === "menu" && (
           <Screen key="menu" label="Menu">
@@ -56,6 +57,7 @@ export default function App() {
               onPlay={() => startGame("normal")}
               onPlayBombe={() => startGame("bombe")}
               onPlayDaily={() => startGame("daily")}
+              onPlayTraining={() => startGame("training")}
               onPlayMulti={() => setScreen("multi")}
               onLeaderboard={() => setScreen("leaderboard")}
             />
@@ -72,6 +74,7 @@ export default function App() {
               total={gameResult.total}
               gridId={gameResult.gridId}
               mode={gameMode}
+              allowSubmit={gameMode !== "training"}
               bots={gameResult.bots}
               words={gameResult.words}
               onRestart={() => setScreen("game")}
@@ -100,6 +103,7 @@ export default function App() {
           </Screen>
         )}
       </AnimatePresence>
+      <AmbientTiles />
       <HelpButton />
       <ThemeToggle />
       <SoundToggle />

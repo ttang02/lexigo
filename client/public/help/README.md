@@ -1,12 +1,18 @@
-# Guide illustrations (style 小黑 / Ian)
+# Guide illustrations (isometric figures)
 
-Drop the generated PNGs here. Filenames are referenced by `HelpModal.jsx`:
+The five SVGs are generated, not hand-drawn: edit `scripts/build-help-figures.mjs`
+at the repo root and run
 
-- `01-tracer.png`  — relier des lettres voisines pour former un mot
-- `02-valider.png` — appuyer sur Valider, mot dans le dico
-- `03-bonus.png`   — cases DL/TL (lettre) et DW/TW (mot)
-- `04-chrono.png`  — 2 minutes, max de mots
-- `05-robots.png`  — battre les 4 robots adversaires
+    node scripts/build-help-figures.mjs
 
-Format: 16:9, fond blanc, ligne noire main levée, petites annotations
-rouge/orange/bleu. Si une image manque, la légende s'affiche quand même.
+Filenames are referenced by `HelpModal.jsx`:
+
+- `01-tracer.svg`  - relier des lettres voisines pour former un mot
+- `02-valider.svg` - bouton Valider, mot dans le dictionnaire
+- `03-bonus.svg`   - cases DL/TL (jeton de lettre) et DW/TW (drapeau de mot)
+- `04-chrono.svg`  - chronometre de 2 minutes
+- `05-robots.svg`  - battre les 4 robots, le joueur sur la plus haute marche
+
+Format: 16:9 (800x450), fond sombre aux couleurs du site, animations CSS
+desactivees sous `prefers-reduced-motion`. Les anciens `*.png` (style dessine a
+la main) ne sont plus references.
