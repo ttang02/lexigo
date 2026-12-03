@@ -83,7 +83,15 @@ function makeScene(S) {
     add(`<ellipse cx="${r2(c[0])}" cy="${r2(c[1] + 3 * S)}" rx="${r2(rx)}" ry="${r2(ry)}" fill="#000" opacity=".2"/>`);
   };
 
-  return { P, box, cyl, tile, floorG, leftG, shadow, add, sw, S, bb, out, defs, mat };
+  function sphere(x, y, z, r, col) {
+    const c = P(x, y, z), R = (r * S) / 0.8165, id = `s${gid++}`;
+    defs.push(`<radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${tint(col, 0.75)}"/><stop offset=".45" stop-color="${col}"/><stop offset="1" stop-color="${shade(col, 0.55)}"/></radialGradient>`);
+    grow(c[0] - R, c[1] - R); grow(c[0] + R, c[1] + R);
+    add(`<circle cx="${r2(c[0])}" cy="${r2(c[1])}" r="${r2(R)}" fill="url(#${id})" stroke="${shade(col, 0.7)}" stroke-width="${sw(0.14)}"/>`);
+    return { c, R };
+  }
+
+  return { P, box, cyl, tile, sphere, floorG, leftG, shadow, add, sw, S, bb, out, defs, mat };
 }
 
 // Build twice: measure at S=1, then draw at the scale that fills the card.
@@ -262,12 +270,90 @@ function figRobots(sc) {
   sc.floorG(x + 1, 1, h + 5, `<polygon points="${star}" fill="#3B2A00" stroke="#3B2A00" stroke-width=".6" stroke-linejoin="round"/>`);
 }
 
+
+// ═══ Lettres: la hauteur de chaque tuile = sa valeur (règles de score.js) ═══
+const VALUES = [["E", 1], ["M", 2], ["P", 3], ["F", 4], ["J", 8], ["X", 10]];
+function figLetters(sc) {
+  sc.shadow(-4, -4, 150, 28);
+  sc.box(-4, -4, -5, 150, 28, 5, tones(C.plate), { flat: true });
+  VALUES.forEach(([ch, v], i) => {
+    const hot = ch === "X";
+    sc.tile(i * 24, 0, 0, ch, hot ? C.amber : C.tile, {
+      h: 3 + v * 1.7, ink: hot ? C.amberInk : C.ink, dy: -1.6,
+      extra: `<text x="16.2" y="16.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="5.6" fill="${hot ? C.amberInk : "#FDE68A"}">${v}</text>`,
+    });
+  });
+}
+
+// ═══ Longueur: un escalier, chaque marche = le bonus de longueur ═══════════
+const STEPS = [["4", 0], ["5", 5], ["6", 10], ["7", 15], ["8+", 20]];
+function figLength(sc) {
+  sc.shadow(-4, -4, 134, 34);
+  sc.box(-4, -4, -5, 134, 34, 5, tones(C.plate), { flat: true });
+  STEPS.forEach(([n, bonus], i) => {
+    const hot = i === STEPS.length - 1, h = 4 + bonus * 0.95, x = i * 26;
+    sc.box(x, 0, 0, 20, 26, h, tones(hot ? C.amber : C.tile));
+    const ink = hot ? C.amberInk : C.ink;
+    sc.floorG(x, 0, h, `
+      <text x="8" y="8.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${n.length > 1 ? 8.5 : 10.5}" fill="${ink}">${n}</text>
+      <text x="8" y="18.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="6" fill="${hot ? C.amberInk : "#FDE68A"}">+${bonus}</text>`);
+  });
+}
+
+// ═══ Modes: cinq jetons, l'icône du menu posée sur chacun ═════════════════
+const MODE_ICONS = {
+  clock: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5v3.5"/>',
+  bomb: '<circle cx="10.5" cy="14" r="7"/><path d="M15.5 9l2.5-2.5M18 6.5l1-1M19.5 3v1.5M21.5 5h-1.5M17 4l-1-1"/><path d="M7 12a4 4 0 0 1 2.5-2"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+  swords: '<path d="M20.5 3.5L10.5 13.5M8 12l4 4M10 14.5L5.5 19"/><path d="M3.5 3.5l10 10M16 12l-4 4M14 14.5l4.5 4.5"/><circle cx="4.6" cy="20" r="0.9"/><circle cx="19.4" cy="20" r="0.9"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+};
+const MODES = [
+  ["clock", C.violet, "2:00"], ["bomb", "#DC2626", "1:00"], ["calendar", C.amber, "2:00"],
+  ["swords", "#3B82F6", "2:00"], ["target", "#14B8A6", "5:00"],
+];
+function figModes(sc) {
+  sc.shadow(-4, -4, 150, 44);
+  sc.box(-4, -4, -5, 150, 44, 5, tones(C.plate), { flat: true });
+  MODES.forEach(([icon, col, time], i) => {
+    const x = i * 29, cx = x + 11, cy = 12, hot = icon === "calendar";
+    sc.cyl(cx, cy, 0, 11, 6, tones(col));
+    sc.floorG(cx, cy, 6, `<g transform="translate(-7 -7) scale(.58)" fill="none" stroke="${hot ? C.amberInk : "#fff"}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${MODE_ICONS[icon]}</g>`);
+    sc.floorG(x, 0, 0, `<text x="11" y="31" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7" fill="#F4F1FF" opacity=".9">${time}</text>`);
+  });
+}
+
+// ═══ Indice: l'ampoule éclaire un mot, ça coûte 50 points ═════════════════
+function figHint(sc) {
+  sc.shadow(-8, -4, 150, 34);
+  sc.box(-8, -4, -5, 150, 34, 5, tones(C.plate), { flat: true });
+  // lamp: foot, neck, glass bulb, rays
+  sc.cyl(4, 13, 0, 6.5, 3, tones("#3B3566"));
+  sc.cyl(4, 13, 3, 3.4, 5, tones("#6B5CC0"));
+  const { c, R } = sc.sphere(4, 13, 14, 7.2, C.amber);
+  const rays = [-150, -110, -70, -30, 10].map((a) => {
+    const t = (a * Math.PI) / 180, [x0, y0] = [c[0] + Math.cos(t) * R * 1.25, c[1] + Math.sin(t) * R * 1.25], [x1, y1] = [c[0] + Math.cos(t) * R * 1.75, c[1] + Math.sin(t) * R * 1.75];
+    return `<line x1="${r2(x0)}" y1="${r2(y0)}" x2="${r2(x1)}" y2="${r2(y1)}"/>`;
+  }).join("");
+  sc.add(`<g class="blink" stroke="#FDE68A" stroke-width="${sc.sw(0.35)}" stroke-linecap="round">${rays}</g>`);
+  // the revealed word
+  "CHAT".split("").forEach((ch, i) => sc.tile(26 + i * 23, 3, 0, ch, C.tile));
+  sc.floorG(26, 3, 5, `<g class="blink" fill="none" stroke="${C.amber}" stroke-width="1.6" stroke-linejoin="round">${[0, 1, 2, 3].map((i) => `<rect x="${i * 23 + 1}" y="1" width="18" height="18" rx="3"/>`).join("")}</g>`);
+  // the price: a coin
+  sc.cyl(126, 13, 0, 10, 2.6, tones("#C8921A"));
+  sc.floorG(126, 13, 2.6, `<circle r="8.4" fill="none" stroke="#FDE68A" stroke-opacity=".7" stroke-width=".7"/><text x="0" y="0.3" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8" fill="#3B2A00">-50</text>`);
+}
+
 const FIGURES = [
   ["01-tracer.svg", "Relier des lettres voisines sur la grille pour former un mot", figTrace],
   ["02-valider.svg", "Le mot assemblé est validé avec le bouton vert si le dictionnaire le connaît", figValidate],
-  ["03-bonus.svg", "Cases bonus : jetons de lettre (DL, TL) et drapeaux de mot (DW, TW)", figBonus],
-  ["04-chrono.svg", "Un chronomètre de 2 minutes : la part orange est le temps qui reste", figTimer],
-  ["05-robots.svg", "Quatre robots sur un podium, le joueur sur la plus haute marche", figRobots],
+  ["03-lettres.svg", "Plus une lettre est rare, plus sa tuile est haute : E vaut 1 point, X en vaut 10", figLetters],
+  ["04-bonus.svg", "Cases bonus : jetons de lettre (DL, TL) et drapeaux de mot (DW, TW)", figBonus],
+  ["05-longueur.svg", "Un escalier de bonus : +5 à 5 lettres, +10 à 6, +15 à 7, +20 à 8 et plus", figLength],
+  ["06-chrono.svg", "Un chronomètre de 2 minutes : la part orange est le temps qui reste", figTimer],
+  ["07-modes.svg", "Cinq modes : normal, bombe, défi du jour, 1 contre 1 et entraînement", figModes],
+  ["08-indice.svg", "L'ampoule révèle un mot non trouvé, pour 50 points", figHint],
+  ["09-robots.svg", "Quatre robots sur un podium, le joueur sur la plus haute marche", figRobots],
 ];
 
 mkdirSync(OUT, { recursive: true });

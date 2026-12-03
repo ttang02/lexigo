@@ -14,7 +14,7 @@ Implémentation web du jeu de mots **Lexigo** en français. Trouve un maximum de
 - **Robot replay** : solution optimale rejouée en surbrillance progressive, mot par mot
 - **Leaderboard persistant** (SQLite, upsert par pseudo) avec podium du top 3
 - **PWA** : icônes (any + maskable), apple-touch-icon et image de partage Open Graph
-- **Guide « Comment jouer »** illustré par 5 figures isométriques SVG
+- **Guide « Comment jouer »** illustré par 9 figures isométriques SVG
 - **Accessibilité** : focus visible, respect de `prefers-reduced-motion`, ARIA sur la grille
 - **Gestion d'erreur réseau** : reconnexion / retry sur les appels API
 
@@ -137,7 +137,7 @@ pas les fichiers de sortie directement, relance le script.
 | Commande | Sortie |
 |---|---|
 | `node scripts/generate-icons.mjs` | `client/public/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, `og-image.png` (à partir de `icon.svg`, `icon-maskable.svg`, `og-image.svg`) |
-| `node scripts/build-help-figures.mjs` | `client/public/help/01-tracer.svg` … `05-robots.svg` (guide « Comment jouer », voir `client/public/help/README.md`) |
+| `node scripts/build-help-figures.mjs` | `client/public/help/01-tracer.svg` … `09-robots.svg` (guide « Comment jouer », voir `client/public/help/README.md`) |
 
 `generate-icons.mjs` a besoin de [`sharp`](https://sharp.pixelplumbing.com/) : il le cherche d'abord
 dans les dépendances, puis dans le store pnpm. Si besoin, `pnpm add -wD sharp`.
