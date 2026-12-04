@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Plus une lettre est rare, plus sa tuile est haute : E vaut 1 point, X en vaut 10">
+  <title>Plus une lettre est rare, plus sa tuile est haute : E vaut 1 point, X en vaut 10</title>
+  <defs>
+    <radialGradient id="bg" cx=".5" cy="0" r="1.1"><stop offset="0" stop-color="#3A1F80"/><stop offset=".6" stop-color="#1B1240"/><stop offset="1" stop-color="#0F0B1F"/></radialGradient>
+    
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .dash { stroke-dasharray: 3 2.4; animation: flow 1.4s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -5.4; } }
+      .bob { animation: bob 2.4s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5.74px); } }
+      .press { animation: press 1.8s ease-in-out infinite; }
+      @keyframes press { 0%,60%,100% { transform: translateY(0); } 75% { transform: translateY(5.39px); } }
+      .spin { transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .blink { animation: blink 2.6s ease-in-out infinite; }
+      @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+    }
+    
+  </style>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g transform="translate(210.33 77.87)">
+    <ellipse cx="189.67" cy="175.92" rx="290.56" ry="167.76" fill="#000" opacity=".2"/>
+    <polygon points="-87.06,53.85 379.33,323.13 379.33,305.17 -87.06,35.9" fill="#15102d" stroke="#080611" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="466.39,272.86 379.33,323.13 379.33,305.17 466.39,254.91" fill="#0f0c20" stroke="#080611" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="0,-14.36 466.39,254.91 379.33,305.17 -87.06,35.9" fill="#3a3554" stroke="#080611" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="-62.19,35.9 0,71.81 0,54.93 -62.19,19.03" fill="#261f46" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="62.19,35.9 0,71.81 0,54.93 62.19,19.03" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="0,-16.87 62.19,19.03 0,54.93 -62.19,19.03" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="0,-12.21 54.1,19.03 0,50.26 -54.1,19.03" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.43"/>
+    <g transform="matrix(3.10928 1.7951400000000002 -3.10928 1.7951400000000002 0 -16.87434)"><text x="10" y="8.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.4" fill="#F4F1FF">E</text><text x="16.2" y="16.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="5.6" fill="#FDE68A">1</text></g>
+    <polygon points="12.44,78.99 74.62,114.89 74.62,91.91 12.44,56.01" fill="#261f46" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="136.81,78.99 74.62,114.89 74.62,91.91 136.81,56.01" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="74.62,20.11 136.81,56.01 74.62,91.91 12.44,56.01" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="74.62,24.77 128.72,56.01 74.62,87.24 20.52,56.01" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.43"/>
+    <g transform="matrix(3.10928 1.7951400000000002 -3.10928 1.7951400000000002 74.62267 20.1056)"><text x="10" y="8.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.4" fill="#F4F1FF">M</text><text x="16.2" y="16.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="5.6" fill="#FDE68A">2</text></g>
+    <polygon points="87.06,122.07 149.25,157.97 149.25,128.89 87.06,92.99" fill="#261f46" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="211.43,122.07 149.25,157.97 149.25,128.89 211.43,92.99" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="149.25,57.09 211.43,92.99 149.25,128.89 87.06,92.99" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="149.25,61.75 203.35,92.99 149.25,124.22 95.14,92.99" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.43"/>
+    <g transform="matrix(3.10928 1.7951400000000002 -3.10928 1.7951400000000002 149.24535 57.08553)"><text x="10" y="8.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.4" fill="#F4F1FF">P</text><text x="16.2" y="16.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="5.6" fill="#FDE68A">3</text></g>
+    <polygon points="161.68,165.15 223.87,201.06 223.87,165.87 161.68,129.97" fill="#261f46" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="286.05,165.15 223.87,201.06 223.87,165.87 286.05,129.97" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="223.87,94.07 286.05,129.97 223.87,165.87 161.68,129.97" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="223.87,98.73 277.97,129.97 223.87,161.2 169.77,129.97" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.43"/>
+    <g transform="matrix(3.10928 1.7951400000000002 -3.10928 1.7951400000000002 223.86802 94.06547)"><text x="10" y="8.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.4" fill="#F4F1FF">F</text><text x="16.2" y="16.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="5.6" fill="#FDE68A">4</text></g>
+    <polygon points="236.31,208.24 298.49,244.14 298.49,184.54 236.31,148.64" fill="#261f46" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="360.68,208.24 298.49,244.14 298.49,184.54 360.68,148.64" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="298.49,112.73 360.68,148.64 298.49,184.54 236.31,148.64" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="298.49,117.4 352.59,148.64 298.49,179.87 244.39,148.64" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.43"/>
+    <g transform="matrix(3.10928 1.7951400000000002 -3.10928 1.7951400000000002 298.4907 112.73495)"><text x="10" y="8.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.4" fill="#F4F1FF">J</text><text x="16.2" y="16.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="5.6" fill="#FDE68A">8</text></g>
+    <polygon points="310.93,251.32 373.11,287.22 373.11,215.42 310.93,179.51" fill="#c48e16" stroke="#4a3508" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="435.3,251.32 373.11,287.22 373.11,215.42 435.3,179.51" fill="#8e6710" stroke="#4a3508" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="373.11,143.61 435.3,179.51 373.11,215.42 310.93,179.51" fill="#f6bd3b" stroke="#4a3508" stroke-width="0.57" stroke-linejoin="round"/>
+    <polygon points="373.11,148.28 427.21,179.51 373.11,210.75 319.01,179.51" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.43"/>
+    <g transform="matrix(3.10928 1.7951400000000002 -3.10928 1.7951400000000002 373.11337 143.6114)"><text x="10" y="8.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.4" fill="#3B2A00">X</text><text x="16.2" y="16.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="5.6" fill="#3B2A00">10</text></g>
+  </g>
+</svg>

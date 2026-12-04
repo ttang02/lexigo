@@ -11,13 +11,14 @@ import { BonusLegend } from "../components/BonusLegend.jsx";
 import { BotsPanel } from "../components/BotsPanel.jsx";
 import { playClick, playValid, playError } from "../utils/sound.js";
 
-const DURATIONS = { normal: 120_000, bombe: 60_000, daily: 120_000, training: 300_000 };
+const DURATIONS = { normal: 120_000, bombe: 60_000, daily: 120_000, training: 300_000, longest: 120_000 };
 
 export function Game({ onEnd, mode = "normal", onMenu, overrideGrid = null, multiRoomCode = null, multiPlayerId = null }) {
   const DURATION = DURATIONS[mode] ?? DURATIONS.normal;
   const isBombe = mode === "bombe";
   const isDaily = mode === "daily";
   const isTraining = mode === "training";
+  const isLongest = mode === "longest";
 
   const [grid, setGrid] = useState(null);
   const [words, setWords] = useState([]);
@@ -175,6 +176,11 @@ export function Game({ onEnd, mode = "normal", onMenu, overrideGrid = null, mult
             {isTraining && (
               <span className="text-xs font-medium uppercase tracking-wider text-text-muted border border-surface-2 rounded-full px-2 py-0.5">
                 Entraînement
+              </span>
+            )}
+            {isLongest && (
+              <span className="text-xs font-medium uppercase tracking-wider text-text-muted border border-surface-2 rounded-full px-2 py-0.5">
+                Mot le plus long
               </span>
             )}
             <Timer remainingMs={remainingMs} totalMs={DURATION} urgent={isBombe} />

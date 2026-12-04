@@ -85,6 +85,16 @@ export function RobotIcon(props) {
 }
 
 /** Training: a target. */
+// Règle graduée : mode « Mot le plus long ».
+export function RulerIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M3.5 16.5l13-13 4 4-13 13z" />
+      <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
+    </Icon>
+  );
+}
+
 export function TargetIcon(props) {
   return (
     <Icon {...props}>

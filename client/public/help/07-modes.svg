@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Six modes : normal, bombe, défi du jour, 1 contre 1, entraînement et mot le plus long">
+  <title>Six modes : normal, bombe, défi du jour, 1 contre 1, entraînement et mot le plus long</title>
+  <defs>
+    <radialGradient id="bg" cx=".5" cy="0" r="1.1"><stop offset="0" stop-color="#3A1F80"/><stop offset=".6" stop-color="#1B1240"/><stop offset="1" stop-color="#0F0B1F"/></radialGradient>
+    <linearGradient id="g0" x1="0" x2="1"><stop offset="0" stop-color="#6f4ac5"/><stop offset=".55" stop-color="#5f3ea7"/><stop offset="1" stop-color="#51358f"/></linearGradient>
+    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#b01e1e"/><stop offset=".55" stop-color="#961a1a"/><stop offset="1" stop-color="#801616"/></linearGradient>
+    <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#c48e16"/><stop offset=".55" stop-color="#a67913"/><stop offset="1" stop-color="#8e6710"/></linearGradient>
+    <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#2f68c5"/><stop offset=".55" stop-color="#2858a7"/><stop offset="1" stop-color="#224b8f"/></linearGradient>
+    <linearGradient id="g4" x1="0" x2="1"><stop offset="0" stop-color="#109385"/><stop offset=".55" stop-color="#0e7d71"/><stop offset="1" stop-color="#0c6b60"/></linearGradient>
+    <linearGradient id="g5" x1="0" x2="1"><stop offset="0" stop-color="#bd3a7a"/><stop offset=".55" stop-color="#a03168"/><stop offset="1" stop-color="#892a59"/></linearGradient>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .dash { stroke-dasharray: 3 2.4; animation: flow 1.4s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -5.4; } }
+      .bob { animation: bob 2.4s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4.67px); } }
+      .press { animation: press 1.8s ease-in-out infinite; }
+      @keyframes press { 0%,60%,100% { transform: translateY(0); } 75% { transform: translateY(4.38px); } }
+      .spin { transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .blink { animation: blink 2.6s ease-in-out infinite; }
+      @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+    }
+    
+  </style>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g transform="translate(229.4 72.67)">
+    <ellipse cx="170.6" cy="175.84" rx="295.9" ry="170.84" fill="#000" opacity=".2"/>
+    <polygon points="-111.21,67.12 341.21,328.33 341.21,313.73 -111.21,52.53" fill="#15102d" stroke="#080611" stroke-width="0.47" stroke-linejoin="round"/>
+    <polygon points="452.41,264.12 341.21,328.33 341.21,313.73 452.41,249.53" fill="#0f0c20" stroke="#080611" stroke-width="0.47" stroke-linejoin="round"/>
+    <polygon points="0,-11.67 452.41,249.53 341.21,313.73 -111.21,52.53" fill="#3a3554" stroke="#080611" stroke-width="0.47" stroke-linejoin="round"/>
+    <path d="M-41.85 16.05 L-41.85 33.56 A39.32 22.7 0 0 0 36.79 33.56 L36.79 16.05 Z" fill="url(#g0)" stroke="#2a1c4a" stroke-width="0.47"/>
+    <ellipse cx="-2.53" cy="16.05" rx="39.32" ry="22.7" fill="#9b73f7" stroke="#2a1c4a" stroke-width="0.47"/>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 -2.52746 16.0515)"><g transform="translate(-7 -7) scale(.58)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5v3.5"/></g></g>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 0 0)"><text x="11" y="31" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7" fill="#F4F1FF" opacity=".9">2:00</text></g>
+    <path d="M31.45 58.37 L31.45 75.88 A39.32 22.7 0 0 0 110.09 75.88 L110.09 58.37 Z" fill="url(#g1)" stroke="#420b0b" stroke-width="0.47"/>
+    <ellipse cx="70.77" cy="58.37" rx="39.32" ry="22.7" fill="#e14444" stroke="#420b0b" stroke-width="0.47"/>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 70.76877 58.369099999999996)"><g transform="translate(-7 -7) scale(.58)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="14" r="7"/><path d="M15.5 9l2.5-2.5M18 6.5l1-1M19.5 3v1.5M21.5 5h-1.5M17 4l-1-1"/><path d="M7 12a4 4 0 0 1 2.5-2"/></g></g>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 73.29623 42.3176)"><text x="11" y="31" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7" fill="#F4F1FF" opacity=".9">1:00</text></g>
+    <path d="M104.75 100.69 L104.75 118.2 A39.32 22.7 0 0 0 183.38 118.2 L183.38 100.69 Z" fill="url(#g2)" stroke="#4a3508" stroke-width="0.47"/>
+    <ellipse cx="144.06" cy="100.69" rx="39.32" ry="22.7" fill="#f6bd3b" stroke="#4a3508" stroke-width="0.47"/>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 144.065 100.6867)"><g transform="translate(-7 -7) scale(.58)" fill="none" stroke="#3B2A00" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></g></g>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 146.59245 84.63519000000001)"><text x="11" y="31" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7" fill="#F4F1FF" opacity=".9">2:00</text></g>
+    <path d="M178.04 143 L178.04 160.52 A39.32 22.7 0 0 0 256.68 160.52 L256.68 143 Z" fill="url(#g3)" stroke="#12274a" stroke-width="0.47"/>
+    <ellipse cx="217.36" cy="143" rx="39.32" ry="22.7" fill="#5694f7" stroke="#12274a" stroke-width="0.47"/>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 217.36123 143.00429)"><g transform="translate(-7 -7) scale(.58)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5L10.5 13.5M8 12l4 4M10 14.5L5.5 19"/><path d="M3.5 3.5l10 10M16 12l-4 4M14 14.5l4.5 4.5"/><circle cx="4.6" cy="20" r="0.9"/><circle cx="19.4" cy="20" r="0.9"/></g></g>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 219.88868 126.95279)"><text x="11" y="31" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7" fill="#F4F1FF" opacity=".9">2:00</text></g>
+    <path d="M251.34 185.32 L251.34 202.83 A39.32 22.7 0 0 0 329.98 202.83 L329.98 185.32 Z" fill="url(#g4)" stroke="#063732" stroke-width="0.47"/>
+    <ellipse cx="290.66" cy="185.32" rx="39.32" ry="22.7" fill="#35c2b2" stroke="#063732" stroke-width="0.47"/>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 290.65745000000004 185.32189000000002)"><g transform="translate(-7 -7) scale(.58)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></g></g>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 293.18491 169.27039000000002)"><text x="11" y="31" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7" fill="#F4F1FF" opacity=".9">5:00</text></g>
+    <path d="M324.64 227.64 L324.64 245.15 A39.32 22.7 0 0 0 403.27 245.15 L403.27 227.64 Z" fill="url(#g5)" stroke="#47162e" stroke-width="0.47"/>
+    <ellipse cx="363.95" cy="227.64" rx="39.32" ry="22.7" fill="#ef62a7" stroke="#47162e" stroke-width="0.47"/>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 363.95368 227.63948000000002)"><g transform="translate(-7 -7) scale(.58)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5l13-13 4 4-13 13z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></g></g>
+    <g transform="matrix(2.52746 1.45923 -2.52746 1.45923 366.48114000000004 211.58798000000002)"><text x="11" y="31" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7" fill="#F4F1FF" opacity=".9">2:00</text></g>
+  </g>
+</svg>

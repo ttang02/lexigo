@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Le dictionnaire est un meuble à tiroirs : chaque lettre ouvre le tiroir suivant">
+  <title>Le dictionnaire est un meuble à tiroirs : chaque lettre ouvre le tiroir suivant</title>
+  <defs>
+    <radialGradient id="bg" cx=".5" cy="0" r="1.1"><stop offset="0" stop-color="#3A1F80"/><stop offset=".6" stop-color="#1B1240"/><stop offset="1" stop-color="#0F0B1F"/></radialGradient>
+    <linearGradient id="g0" x1="0" x2="1"><stop offset="0" stop-color="#2f2a52"/><stop offset=".55" stop-color="#282445"/><stop offset="1" stop-color="#221f3b"/></linearGradient>
+    <radialGradient id="s1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c3eee0"/><stop offset=".45" stop-color="#10B981"/><stop offset="1" stop-color="#07533a"/></radialGradient>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .dash { stroke-dasharray: 3 2.4; animation: flow 1.4s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -5.4; } }
+      .bob { animation: bob 2.4s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4.65px); } }
+      .press { animation: press 1.8s ease-in-out infinite; }
+      @keyframes press { 0%,60%,100% { transform: translateY(0); } 75% { transform: translateY(4.36px); } }
+      .spin { transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .blink { animation: blink 2.6s ease-in-out infinite; }
+      @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+    }
+    
+  </style>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g transform="translate(276.68 142.37)">
+    <ellipse cx="123.32" cy="136.58" rx="240.47" ry="138.83" fill="#000" opacity=".2"/>
+    <polygon points="-105.7,52.31 251.67,258.63 251.67,244.1 -105.7,37.78" fill="#15102d" stroke="#080611" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="352.33,200.51 251.67,258.63 251.67,244.1 352.33,185.98" fill="#0f0c20" stroke="#080611" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="-5.03,-20.34 352.33,185.98 251.67,244.1 -105.7,37.78" fill="#3a3554" stroke="#080611" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="-32.72,18.89 27.68,53.76 27.68,-27.61 -32.72,-62.48" fill="#221c45" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="60.4,34.87 27.68,53.76 27.68,-27.61 60.4,-46.5" fill="#191432" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="0,-81.37 60.4,-46.5 27.68,-27.61 -32.72,-62.48" fill="#49426e" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="0,-77.59 53.86,-46.5 27.68,-31.38 -26.17,-62.48" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.35"/>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 -32.71652 13.07692)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">A</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 -32.71652 -5.8119700000000005)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">C</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 -32.71652 -43.58974)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">T</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <polygon points="52.85,68.29 113.25,103.16 113.25,21.79 52.85,-13.08" fill="#221c45" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="145.97,84.27 113.25,103.16 113.25,21.79 145.97,2.91" fill="#191432" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="85.57,-31.97 145.97,2.91 113.25,21.79 52.85,-13.08" fill="#49426e" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="85.57,-28.19 139.42,2.91 113.25,18.02 59.39,-13.08" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.35"/>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 52.84976 62.478629999999995)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">A</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 52.84976 43.58974)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">E</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 52.84976 5.8119700000000005)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">R</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <polygon points="138.42,117.69 198.82,152.56 198.82,71.2 138.42,36.32" fill="#221c45" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="231.53,133.68 198.82,152.56 198.82,71.2 231.53,52.31" fill="#191432" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="171.13,17.44 231.53,52.31 198.82,71.2 138.42,36.32" fill="#49426e" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="171.13,21.21 224.99,52.31 198.82,67.42 144.96,36.32" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.35"/>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 138.41603 111.88033999999999)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">E</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 138.41603 92.99145)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">L</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 138.41603 55.213680000000004)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">U</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <polygon points="223.98,167.09 284.38,201.97 284.38,120.6 223.98,85.73" fill="#221c45" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="317.1,183.08 284.38,201.97 284.38,120.6 317.1,101.71" fill="#191432" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="256.7,66.84 317.1,101.71 284.38,120.6 223.98,85.73" fill="#49426e" stroke="#0d0b1a" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="256.7,70.62 310.56,101.71 284.38,116.82 230.53,85.73" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.35"/>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 223.98229999999998 161.28205)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">E</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 223.98229999999998 142.39316)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">I</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <g transform="matrix(2.51666 1.45299 0 -2.90598 223.98229999999998 104.61538)"><rect x="1.5" y="0" width="21" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">X</text><circle cx="18" cy="2.7" r=".9" fill="#C8B8FF"/></g>
+    <g transform="matrix(2.51666 1.45299 -2.51666 1.45299 0 0)"><line class="dash" x1="12" y1="18" x2="114" y2="18" stroke="#F5B21B" stroke-width="1.3" stroke-linecap="round"/></g>
+    <polygon points="-51.59,-9.44 1.26,21.07 1.26,5.38 -51.59,-25.14" fill="#493c8d" stroke="#1b1735" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="23.91,7.99 1.26,21.07 1.26,5.38 23.91,-7.7" fill="#352c66" stroke="#1b1735" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="-28.94,-38.21 23.91,-7.7 1.26,5.38 -51.59,-25.14" fill="#7264bb" stroke="#1b1735" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="-28.94,-34.44 17.36,-7.7 1.26,1.6 -45.05,-25.14" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.35"/>
+    <g transform="matrix(2.51666 1.45299 -2.51666 1.45299 -28.94153 -38.213680000000004)"><text x="10.5" y="4.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="6.4" fill="#F4F1FF">M</text></g>
+    <polygon points="33.97,39.96 86.82,70.47 86.82,54.78 33.97,24.26" fill="#493c8d" stroke="#1b1735" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="109.47,57.39 86.82,70.47 86.82,54.78 109.47,41.7" fill="#352c66" stroke="#1b1735" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="56.62,11.19 109.47,41.7 86.82,54.78 33.97,24.26" fill="#7264bb" stroke="#1b1735" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="56.62,14.97 102.93,41.7 86.82,51 40.52,24.26" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.35"/>
+    <g transform="matrix(2.51666 1.45299 -2.51666 1.45299 56.624739999999996 11.188030000000001)"><text x="10.5" y="4.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="6.4" fill="#F4F1FF">O</text></g>
+    <polygon points="119.54,89.36 172.39,119.87 172.39,104.18 119.54,73.67" fill="#493c8d" stroke="#1b1735" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="195.04,106.79 172.39,119.87 172.39,104.18 195.04,91.1" fill="#352c66" stroke="#1b1735" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="142.19,60.59 195.04,91.1 172.39,104.18 119.54,73.67" fill="#7264bb" stroke="#1b1735" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="142.19,64.37 188.5,91.1 172.39,100.4 126.08,73.67" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.35"/>
+    <g transform="matrix(2.51666 1.45299 -2.51666 1.45299 142.19101 60.58974)"><text x="10.5" y="4.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="6.4" fill="#F4F1FF">T</text></g>
+    <polygon points="205.11,138.76 257.96,169.27 257.96,153.58 205.11,123.07" fill="#c48e16" stroke="#4a3508" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="280.61,156.2 257.96,169.27 257.96,153.58 280.61,140.5" fill="#8e6710" stroke="#4a3508" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="227.76,109.99 280.61,140.5 257.96,153.58 205.11,123.07" fill="#f6bd3b" stroke="#4a3508" stroke-width="0.46" stroke-linejoin="round"/>
+    <polygon points="227.76,113.77 274.06,140.5 257.96,149.8 211.65,123.07" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.35"/>
+    <g transform="matrix(2.51666 1.45299 -2.51666 1.45299 227.75728 109.99145)"><text x="10.5" y="4.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="6.4" fill="#3B2A00">S</text></g>
+    <path d="M259.15 87.91 L259.15 93.72 A11.39 6.58 0 0 0 281.93 93.72 L281.93 87.91 Z" fill="url(#g0)" stroke="#12101f" stroke-width="0.46"/>
+    <ellipse cx="270.54" cy="87.91" rx="11.39" ry="6.58" fill="#56517b" stroke="#12101f" stroke-width="0.46"/>
+    <circle cx="270.54" cy="78.61" r="12.1" fill="url(#s1)" stroke="#053827" stroke-width="0.41"/>
+  </g>
+</svg>

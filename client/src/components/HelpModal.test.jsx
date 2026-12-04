@@ -8,8 +8,9 @@ const source = readFileSync(resolve(__dirname, "HelpModal.jsx"), "utf-8");
 const images = [...source.matchAll(/img: "(\/help\/[^"]+)"/g)].map((m) => m[1]);
 
 describe("HelpModal", () => {
-  it("référence cinq figures", () => {
-    expect(images).toHaveLength(5);
+  it("référence onze figures, toutes différentes", () => {
+    expect(images).toHaveLength(11);
+    expect(new Set(images).size).toBe(11);
   });
 
   it.each(images)("%s existe dans public/ et est un SVG valide", (src) => {
