@@ -107,3 +107,36 @@ describe("End — mode mot le plus long", () => {
     expect(screen.getByText("aucun")).toBeInTheDocument();
   });
 });
+
+describe("End — attente des solutions", () => {
+  it("affiche « Calcul des solutions… » puis le retire quand elles arrivent", async () => {
+    let resolve;
+    fetchSolution.mockReset();
+    fetchSolution.mockReturnValue(new Promise((r) => { resolve = r; }));
+    render(
+      <End total={30} gridId="g1" mode="training" words={[{ word: "CHAT", score: 30 }]} allowSubmit={false} onRestart={() => {}} onMenu={() => {}} />
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(/calcul des solutions/i);
+    resolve({ solutions: [{ word: "CHAT", score: 30 }, { word: "CHATEAU", score: 120 }] });
+    await waitFor(() => expect(screen.getByText(/CHATEAU/)).toBeInTheDocument());
+    expect(screen.queryByText(/calcul des solutions/i)).toBeNull();
+  });
+
+  it("retire le message si le calcul échoue", async () => {
+    fetchSolution.mockReset();
+    fetchSolution.mockRejectedValue(new Error("boom"));
+    render(
+      <End total={30} gridId="g1" mode="training" words={[]} allowSubmit={false} onRestart={() => {}} onMenu={() => {}} />
+    );
+    await waitFor(() => expect(screen.queryByText(/calcul des solutions/i)).toBeNull());
+  });
+
+  it("l'affiche aussi en mode mot le plus long", async () => {
+    fetchSolution.mockReset();
+    fetchSolution.mockReturnValue(new Promise(() => {}));
+    render(
+      <End total={5} gridId="g1" mode="longest" words={[{ word: "MAIS", score: 5 }]} allowSubmit={false} onRestart={() => {}} onMenu={() => {}} />
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(/calcul des solutions/i);
+  });
+});

@@ -8,6 +8,32 @@ import { updateStreak, computeBadges } from "../utils/streak.js";
 import { playVictory } from "../utils/sound.js";
 import { Confetti } from "../components/Confetti.jsx";
 
+// Solutions de la grille (le solveur peut mettre quelques secondes à répondre).
+// `loading` est vrai tant qu'on attend ; il retombe aussi si la requête échoue.
+function useSolutions(gridId, enabled = true) {
+  const [state, setState] = useState({ solutions: null, loading: Boolean(gridId && enabled) });
+  useEffect(() => {
+    if (!gridId || !enabled) { setState({ solutions: null, loading: false }); return; }
+    const ctrl = new AbortController();
+    setState({ solutions: null, loading: true });
+    fetchSolution(gridId)
+      .then((r) => { if (!ctrl.signal.aborted) setState({ solutions: r.solutions, loading: false }); })
+      .catch(() => { if (!ctrl.signal.aborted) setState({ solutions: null, loading: false }); });
+    return () => ctrl.abort();
+  }, [gridId, enabled]);
+  return state;
+}
+
+// Petit message d'attente accessible (annoncé par les lecteurs d'écran).
+function SolutionsLoading() {
+  return (
+    <p role="status" className="text-xs text-text-muted flex items-center gap-2">
+      <span aria-hidden="true" className="inline-block w-3 h-3 rounded-full border-2 border-primary/30 border-t-primary animate-spin motion-reduce:animate-none" />
+      Calcul des solutions…
+    </p>
+  );
+}
+
 // --- Stats helpers ---
 function bestWord(words) {
   if (!words.length) return null;
@@ -44,7 +70,7 @@ function buildShareText({ score, rank, playerTotal, botsBeaten, botsTotal, words
 }
 
 // --- Post-game stats panel ---
-function StatsPanel({ words, solutions, finalScore, rank, playerTotal, botsBeaten, botsTotal, showShare = true, missedLimit = 3 }) {
+function StatsPanel({ words, solutions, loadingSolutions = false, finalScore, rank, playerTotal, botsBeaten, botsTotal, showShare = true, missedLimit = 3 }) {
   const [copied, setCopied] = useState(false);
   const found = words.length;
   const total = solutions?.length;
@@ -92,6 +118,8 @@ function StatsPanel({ words, solutions, finalScore, rank, playerTotal, botsBeate
         </div>
       </div>
 
+      {loadingSolutions && <SolutionsLoading />}
+
       {/* Missed words */}
       {missed.length > 0 && (
         <div>
@@ -122,15 +150,7 @@ function StatsPanel({ words, solutions, finalScore, rank, playerTotal, botsBeate
 
 // --- Training recap: no ranking, shows the best words that were missed ---
 export function TrainingSummary({ total, words, gridId }) {
-  const [solutions, setSolutions] = useState(null);
-  useEffect(() => {
-    if (!gridId) return;
-    const ctrl = new AbortController();
-    fetchSolution(gridId)
-      .then((r) => { if (!ctrl.signal.aborted) setSolutions(r.solutions); })
-      .catch(() => {});
-    return () => ctrl.abort();
-  }, [gridId]);
+  const { solutions, loading } = useSolutions(gridId);
 
   return (
     <div className="flex flex-col gap-3">
@@ -141,7 +161,7 @@ export function TrainingSummary({ total, words, gridId }) {
         </div>
         <p className="text-text-muted text-sm">Entraînement — score non classé</p>
       </div>
-      <StatsPanel words={words} solutions={solutions} finalScore={total} showShare={false} missedLimit={12} />
+      <StatsPanel words={words} solutions={solutions} loadingSolutions={loading} finalScore={total} showShare={false} missedLimit={12} />
     </div>
   );
 }
@@ -153,15 +173,7 @@ export function longestWord(list) {
 }
 
 export function LongestSummary({ total, words, gridId }) {
-  const [solutions, setSolutions] = useState(null);
-  useEffect(() => {
-    if (!gridId) return;
-    const ctrl = new AbortController();
-    fetchSolution(gridId)
-      .then((r) => { if (!ctrl.signal.aborted) setSolutions(r.solutions); })
-      .catch(() => {});
-    return () => ctrl.abort();
-  }, [gridId]);
+  const { solutions, loading } = useSolutions(gridId);
 
   const mine = longestWord(words);
   const best = longestWord(solutions);
@@ -181,6 +193,7 @@ export function LongestSummary({ total, words, gridId }) {
           <span className="text-text-muted">Ton plus long mot : </span>
           <span className="font-display font-bold">{mine ? mine.word : "aucun"}</span>
         </p>
+        {loading && <SolutionsLoading />}
         {best && (
           <p>
             <span className="text-text-muted">Le plus long possible : </span>
@@ -203,7 +216,7 @@ export function End({ total, gridId, mode = "normal", bots = [], words = [], onR
   const [playerTotal, setPlayerTotal] = useState(null);
   const [board, setBoard] = useState([]);
   const [submitError, setSubmitError] = useState(null);
-  const [solutions, setSolutions] = useState(null);
+  const { solutions, loading: loadingSolutions } = useSolutions(gridId, submitted);
   const [badges, setBadges] = useState([]);
   const [streakInfo, setStreakInfo] = useState(null);
 
@@ -213,12 +226,6 @@ export function End({ total, gridId, mode = "normal", bots = [], words = [], onR
     fetchLeaderboard(mode, 20)
       .then((rows) => { if (!ctrl.signal.aborted) setBoard(rows); })
       .catch(() => {});
-    // Fetch solutions for stats (missed words, coverage %)
-    if (gridId) {
-      fetchSolution(gridId)
-        .then((r) => { if (!ctrl.signal.aborted) setSolutions(r.solutions); })
-        .catch(() => {});
-    }
     return () => ctrl.abort();
   }, [submitted, gridId]);
 
@@ -353,6 +360,7 @@ export function End({ total, gridId, mode = "normal", bots = [], words = [], onR
       <StatsPanel
         words={words}
         solutions={solutions}
+        loadingSolutions={loadingSolutions}
         finalScore={finalScore}
         rank={rank}
         playerTotal={playerTotal}
