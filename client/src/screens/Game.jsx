@@ -59,7 +59,8 @@ export function Game({ onEnd, mode = "normal", onMenu, overrideGrid = null, mult
     gridFetch
       .then((g) => {
         setGrid(g);
-        fetchBots(g.gridId).then((r) => setBots(r.bots)).catch(() => {});
+        // Pas de robots en « mot le plus long » : le mode n'est pas classé.
+        if (!isLongest) fetchBots(g.gridId).then((r) => setBots(r.bots)).catch(() => {});
       })
       .catch(() => setGridError(true));
   }, [retryCount, overrideGrid?.gridId]);
@@ -174,12 +175,12 @@ export function Game({ onEnd, mode = "normal", onMenu, overrideGrid = null, mult
             {isBombe && <span aria-hidden="true" className="text-2xl animate-pulse">💣</span>}
             {isDaily && <span aria-hidden="true" className="text-xl">📅</span>}
             {isTraining && (
-              <span className="text-xs font-medium uppercase tracking-wider text-text-muted border border-surface-2 rounded-full px-2 py-0.5">
+              <span className="shrink-0 whitespace-nowrap text-xs font-medium uppercase tracking-wider text-text-muted border border-surface-2 rounded-full px-2 py-0.5">
                 Entraînement
               </span>
             )}
             {isLongest && (
-              <span className="text-xs font-medium uppercase tracking-wider text-text-muted border border-surface-2 rounded-full px-2 py-0.5">
+              <span className="shrink-0 whitespace-nowrap text-xs font-medium uppercase tracking-wider text-text-muted border border-surface-2 rounded-full px-2 py-0.5">
                 Mot le plus long
               </span>
             )}
@@ -236,7 +237,7 @@ export function Game({ onEnd, mode = "normal", onMenu, overrideGrid = null, mult
         </p>
       </div>
       <div className="flex flex-col gap-4">
-        <BotsPanel bots={bots} elapsedMs={elapsedMs} playerScore={total} />
+        {!isLongest && <BotsPanel bots={bots} elapsedMs={elapsedMs} playerScore={total} />}
         <WordList words={words} />
       </div>
     </section>
