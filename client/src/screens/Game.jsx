@@ -167,7 +167,7 @@ export function Game({ onEnd, mode = "normal", onMenu, overrideGrid = null, mult
                 type="button"
                 onClick={() => { if (window.confirm("Quitter la partie ? Ton score sera perdu.")) onMenu(); }}
                 aria-label="Quitter la partie"
-                className="bg-surface border border-surface-2 w-11 h-11 rounded-lg flex items-center justify-center text-text-muted hover:text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+                className="shrink-0 bg-surface border border-surface-2 w-11 h-11 rounded-lg flex items-center justify-center text-text-muted hover:text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
               >
                 ←
               </button>
