@@ -1,4 +1,4 @@
-const CACHE = "lexigo-v2";
+const CACHE = "lexigo-v3";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/"]).catch(() => {})));
@@ -19,6 +19,22 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   // Never cache API calls
   if (url.pathname.startsWith("/api/")) return;
+  // Pages: network first, so a new deploy is never masked by a stale index.html
+  // that points to bundles which no longer exist. The cache is the offline fallback.
+  if (e.request.mode === "navigate") {
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(e.request).then((c) => c || caches.match("/")))
+    );
+    return;
+  }
   e.respondWith(
     caches.open(CACHE).then((cache) =>
       cache.match(e.request).then((cached) => {

@@ -29,6 +29,8 @@ describe("Game — mode mot le plus long", () => {
     render(<Game mode="longest" onEnd={() => {}} onMenu={() => {}} />);
     const badge = await screen.findByText("Mot le plus long");
     expect(badge.className).toContain("whitespace-nowrap");
+    // le badge ne doit pas écraser le bouton retour
+    expect(screen.getByRole("button", { name: /quitter la partie/i }).className).toContain("shrink-0");
     await waitFor(() => expect(fetchGrid).toHaveBeenCalled());
     expect(fetchBots).not.toHaveBeenCalled();
     expect(screen.queryByText(/adversaires/i)).toBeNull();
