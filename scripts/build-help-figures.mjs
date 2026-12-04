@@ -307,14 +307,15 @@ const MODE_ICONS = {
   calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
   swords: '<path d="M20.5 3.5L10.5 13.5M8 12l4 4M10 14.5L5.5 19"/><path d="M3.5 3.5l10 10M16 12l-4 4M14 14.5l4.5 4.5"/><circle cx="4.6" cy="20" r="0.9"/><circle cx="19.4" cy="20" r="0.9"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  ruler: '<path d="M3.5 16.5l13-13 4 4-13 13z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
 };
 const MODES = [
   ["clock", C.violet, "2:00"], ["bomb", "#DC2626", "1:00"], ["calendar", C.amber, "2:00"],
-  ["swords", "#3B82F6", "2:00"], ["target", "#14B8A6", "5:00"],
+  ["swords", "#3B82F6", "2:00"], ["target", "#14B8A6", "5:00"], ["ruler", "#EC4899", "2:00"],
 ];
 function figModes(sc) {
-  sc.shadow(-4, -4, 150, 44);
-  sc.box(-4, -4, -5, 150, 44, 5, tones(C.plate), { flat: true });
+  sc.shadow(-4, -4, 179, 44);
+  sc.box(-4, -4, -5, 179, 44, 5, tones(C.plate), { flat: true });
   MODES.forEach(([icon, col, time], i) => {
     const x = i * 29, cx = x + 11, cy = 12, hot = icon === "calendar";
     sc.cyl(cx, cy, 0, 11, 6, tones(col));
@@ -344,6 +345,66 @@ function figHint(sc) {
   sc.floorG(126, 13, 2.6, `<circle r="8.4" fill="none" stroke="#FDE68A" stroke-opacity=".7" stroke-width=".7"/><text x="0" y="0.3" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8" fill="#3B2A00">-50</text>`);
 }
 
+
+// ═══ Robot: un traceur à portique parcourt la grille et dessine le mot ═════
+function figSolver(sc) {
+  const PITCH = 17, SIZE = 15, K = 5.8;
+  const path = [[2, 0], [1, 0], [0, 0], [0, 1]]; // R-A-M-E: ends on the back row so the gantry hides nothing
+  const hot = new Set(path.map(([r, c]) => r * 4 + c));
+  const ctr = ([r, c]) => [c * PITCH + SIZE / 2, r * PITCH + SIZE / 2];
+  const [sx, sy] = ctr(path[path.length - 1]);
+  sc.shadow(-16, -6, 120, 86);
+  sc.box(-16, -6, -9, 120, 86, 4, tones("#1E1745"), { flat: true });
+  sc.box(-12, sy - 4, -5, 7, 8, 31, tones("#6B5CC0"), { flat: true });          // left post (behind the board)
+  sc.box(-3, -3, -5, 72, 72, 5, tones(C.plate), { flat: true });
+  for (let s = 0; s <= 6; s++) for (let r = 0; r < 4; r++) {
+    const c = s - r; if (c < 0 || c > 3) continue;
+    const on = hot.has(r * 4 + c);
+    sc.tile(c * PITCH, r * PITCH, 0, GRID[r][c], on ? C.amber : C.tile, { size: SIZE, h: on ? 10 : 5, ink: on ? C.amberInk : C.ink });
+  }
+  const links = path.slice(1).map((q, i) => {
+    const [x0, y0] = ctr(path[i]), [x1, y1] = ctr(q), len = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / len, uy = (y1 - y0) / len;
+    return [x0 + ux * K, y0 + uy * K, x1 - ux * K, y1 - uy * K].map((n) => r2(n));
+  });
+  const seg = (cls, stroke, w) => links.map(([a, b, c, d]) => `<line ${cls} x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"/>`).join("");
+  sc.floorG(0, 0, 10.15, `${seg("", "#4C1D95", 2.2)}${seg('class="dash"', "#FDE68A", 0.8)}`);
+  sc.box(70, sy - 4, -5, 7, 8, 31, tones("#6B5CC0"), { flat: true });             // right post
+  sc.box(-12, sy - 2, 26, 89, 4, 4, tones("#8E7BE6"), { flat: true });            // beam
+  sc.box(sx - 5.5, sy - 5, 23, 11, 10, 9, tones("#3B3566"));                      // carriage
+  sc.cyl(sx + 4.8, sy + 4.8, 10, 1.6, 13.5, tones("#E5E7EB"));                                  // stylus
+  robot(sc, 80, 50, -5, "#8B5CF6");                                                // the robot watching its plotter
+}
+
+// ═══ Dictionnaire: un meuble à tiroirs par lettre, un tiroir ouvert mène au suivant ═══
+const CABINETS = [["A", "C", "M", "T"], ["A", "E", "O", "R"], ["E", "L", "T", "U"], ["E", "I", "S", "X"]];
+function figTrie(sc) {
+  const W = 24, D = 13, H = 28, PX = 34, OPEN = 2;
+  sc.shadow(-8, -6, 3 * PX + W + 16, 40);
+  sc.box(-8, -6, -5, 3 * PX + W + 16, 40, 5, tones(C.plate), { flat: true });
+  CABINETS.forEach((letters, i) => {
+    const x = i * PX, last = i === CABINETS.length - 1;
+    sc.box(x, 0, 0, W, D, H, tones("#2B2356"));
+    letters.forEach((ch, k) => {
+      if (k === OPEN) return;
+      const z = 2 + k * 6.5;
+      sc.leftG(x, D, z, `<rect x="1.5" y="0" width="${W - 3}" height="5.4" rx="1" fill="#3A2F66" stroke="#120C2A" stroke-width=".3"/><text transform="translate(5.2 2.9) scale(1 -1)" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.8" fill="#F4F1FF">${ch}</text><circle cx="${W - 6}" cy="2.7" r=".9" fill="#C8B8FF"/>`);
+    });
+  });
+  const z = 2 + OPEN * 6.5;
+  // the amber trail on the floor runs through the open drawers, then the drawers are drawn over it
+  const y0 = D + 5;
+  sc.floorG(0, 0, 0, `<line class="dash" x1="${W / 2}" y1="${y0}" x2="${3 * PX + W / 2}" y2="${y0}" stroke="${C.amber}" stroke-width="1.3" stroke-linecap="round"/>`);
+  CABINETS.forEach((letters, i) => {
+    const x = i * PX, last = i === CABINETS.length - 1;
+    sc.box(x + 1.5, D, z, W - 3, 9, 5.4, tones(last ? C.amber : "#5B4BB0"));
+    sc.floorG(x + 1.5, D, z + 5.4, `<text x="${(W - 3) / 2}" y="4.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="6.4" fill="${last ? C.amberInk : "#F4F1FF"}">${letters[OPEN]}</text>`);
+  });
+  // green lamp on the last cabinet: the word ends here
+  const lx = 3 * PX + W / 2;
+  sc.cyl(lx, D / 2, H, 3.2, 2, tones("#3B3566"));
+  sc.sphere(lx, D / 2, H + 5.2, 3.4, C.green);
+}
+
 const FIGURES = [
   ["01-tracer.svg", "Relier des lettres voisines sur la grille pour former un mot", figTrace],
   ["02-valider.svg", "Le mot assemblé est validé avec le bouton vert si le dictionnaire le connaît", figValidate],
@@ -351,9 +412,11 @@ const FIGURES = [
   ["04-bonus.svg", "Cases bonus : jetons de lettre (DL, TL) et drapeaux de mot (DW, TW)", figBonus],
   ["05-longueur.svg", "Un escalier de bonus : +5 à 5 lettres, +10 à 6, +15 à 7, +20 à 8 et plus", figLength],
   ["06-chrono.svg", "Un chronomètre de 2 minutes : la part orange est le temps qui reste", figTimer],
-  ["07-modes.svg", "Cinq modes : normal, bombe, défi du jour, 1 contre 1 et entraînement", figModes],
+  ["07-modes.svg", "Six modes : normal, bombe, défi du jour, 1 contre 1, entraînement et mot le plus long", figModes],
   ["08-indice.svg", "L'ampoule révèle un mot non trouvé, pour 50 points", figHint],
   ["09-robots.svg", "Quatre robots sur un podium, le joueur sur la plus haute marche", figRobots],
+  ["10-robot-solveur.svg", "Un traceur à portique repasse la solution du robot, tuile par tuile", figSolver],
+  ["11-dictionnaire.svg", "Le dictionnaire est un meuble à tiroirs : chaque lettre ouvre le tiroir suivant", figTrie],
 ];
 
 mkdirSync(OUT, { recursive: true });

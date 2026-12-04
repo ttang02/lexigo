@@ -16,6 +16,8 @@ Filenames are referenced by `HelpModal.jsx`, in guide order:
 - `07-modes.svg`    - les cinq modes de jeu et leur duree
 - `08-indice.svg`   - l'ampoule revele un mot, pour 50 points
 - `09-robots.svg`   - battre les 4 robots, le joueur sur la plus haute marche
+- `10-robot-solveur.svg` - le robot repasse sa solution tuile par tuile (traceur à portique)
+- `11-dictionnaire.svg`  - le dictionnaire est un meuble à tiroirs, une lettre ouvre le tiroir suivant
 
 The numbers drawn come from the game rules in `server/src/score.js` (letter values,
 length bonus) and `worker/src/game-room.js` (hint cost): change them together.

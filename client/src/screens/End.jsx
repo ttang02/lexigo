@@ -146,6 +146,54 @@ export function TrainingSummary({ total, words, gridId }) {
   );
 }
 
+// --- Mode « mot le plus long » : ton record face au meilleur possible ---
+export function longestWord(list) {
+  if (!list?.length) return null;
+  return list.reduce((a, b) => (b.word.length > a.word.length || (b.word.length === a.word.length && b.score > a.score) ? b : a));
+}
+
+export function LongestSummary({ total, words, gridId }) {
+  const [solutions, setSolutions] = useState(null);
+  useEffect(() => {
+    if (!gridId) return;
+    const ctrl = new AbortController();
+    fetchSolution(gridId)
+      .then((r) => { if (!ctrl.signal.aborted) setSolutions(r.solutions); })
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, [gridId]);
+
+  const mine = longestWord(words);
+  const best = longestWord(solutions);
+  const perfect = mine && best && mine.word.length >= best.word.length;
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-col items-center py-2">
+        <div className="flex items-baseline gap-1">
+          <span className="font-display text-5xl font-bold text-success">{mine ? mine.word.length : 0}</span>
+          <span className="text-text-muted text-sm">lettres</span>
+        </div>
+        <p className="text-text-muted text-sm">Mot le plus long — score non classé ({total} pts)</p>
+      </div>
+      <div className="bg-surface rounded-xl p-4 flex flex-col gap-2 text-sm">
+        <p>
+          <span className="text-text-muted">Ton plus long mot : </span>
+          <span className="font-display font-bold">{mine ? mine.word : "aucun"}</span>
+        </p>
+        {best && (
+          <p>
+            <span className="text-text-muted">Le plus long possible : </span>
+            <span className="font-display font-bold">{best.word}</span>
+            <span className="text-text-muted"> ({best.word.length} lettres)</span>
+          </p>
+        )}
+        {perfect && <p className="text-success font-medium">Parfait : tu as trouvé le plus long mot de la grille !</p>}
+      </div>
+    </div>
+  );
+}
+
 // --- Main End screen ---
 export function End({ total, gridId, mode = "normal", bots = [], words = [], onRestart, onMenu, onRobotReplay, allowSubmit = true }) {
   const reduced = usePrefersReducedMotion();
@@ -203,6 +251,7 @@ export function End({ total, gridId, mode = "normal", bots = [], words = [], onR
       <div className="flex flex-col gap-4 max-w-md mx-auto">
         {allowSubmit && <EndForm score={total} onSubmit={handleSubmit} />}
         {!allowSubmit && mode === "training" && <TrainingSummary total={total} words={words} gridId={gridId} />}
+        {!allowSubmit && mode === "longest" && <LongestSummary total={total} words={words} gridId={gridId} />}
         {submitError && (
           <p role="alert" className="text-danger text-sm text-center">{submitError}</p>
         )}

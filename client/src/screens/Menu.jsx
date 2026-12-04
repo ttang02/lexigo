@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion.js";
 import { LexigoLogo } from "../components/RuzzleLogo.jsx";
-import { ClockIcon, BombIcon, CalendarIcon, SwordsIcon, TrophyIcon, TargetIcon } from "../components/ModeIcons.jsx";
+import { ClockIcon, BombIcon, CalendarIcon, SwordsIcon, TrophyIcon, TargetIcon, RulerIcon } from "../components/ModeIcons.jsx";
 
 const container = {
   hidden: {},
@@ -36,7 +36,7 @@ function ModeCard({ variants, tone, icon, title, hint, onClick }) {
   );
 }
 
-export function Menu({ onPlay, onLeaderboard, onPlayBombe, onPlayDaily, onPlayMulti, onPlayTraining }) {
+export function Menu({ onPlay, onLeaderboard, onPlayBombe, onPlayDaily, onPlayMulti, onPlayTraining, onPlayLongest }) {
   const reduced = usePrefersReducedMotion();
   const v = reduced ? undefined : item;
   return (
@@ -79,6 +79,16 @@ export function Menu({ onPlay, onLeaderboard, onPlayBombe, onPlayDaily, onPlayMu
           >
             <TargetIcon size={18} />
             Entraînement
+          </button>
+        )}
+        {onPlayLongest && (
+          <button
+            type="button"
+            onClick={onPlayLongest}
+            className={`flex items-center gap-2 text-text-muted px-5 py-2.5 rounded-xl border border-surface-2 hover:border-primary/40 hover:text-text-base transition-colors duration-150 ${FOCUS}`}
+          >
+            <RulerIcon size={18} />
+            Mot le plus long
           </button>
         )}
         <button

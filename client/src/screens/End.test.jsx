@@ -69,3 +69,41 @@ describe("End — mode entraînement (allowSubmit=false)", () => {
     expect(screen.getByRole("button", { name: /solution du robot/i })).toBeInTheDocument();
   });
 });
+
+describe("End — mode mot le plus long", () => {
+  beforeEach(() => {
+    fetchSolution.mockReset();
+    fetchSolution.mockResolvedValue({
+      solutions: [
+        { word: "CHAT", score: 30 },
+        { word: "CHATEAU", score: 120 },
+        { word: "ART", score: 8 },
+      ],
+    });
+  });
+
+  function renderLongest(words) {
+    return render(
+      <End total={30} gridId="g1" mode="longest" words={words} allowSubmit={false} onRestart={() => {}} onMenu={() => {}} />
+    );
+  }
+
+  it("compare ton plus long mot au plus long possible", async () => {
+    renderLongest([{ word: "CHAT", score: 30 }, { word: "ART", score: 8 }]);
+    expect(screen.queryByLabelText(/pseudo/i)).toBeNull();
+    expect(screen.getByText("CHAT")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("CHATEAU")).toBeInTheDocument());
+    expect(screen.getByText(/7 lettres/)).toBeInTheDocument();
+    expect(screen.queryByText(/parfait/i)).toBeNull();
+  });
+
+  it("félicite quand le plus long mot est trouvé", async () => {
+    renderLongest([{ word: "CHATEAU", score: 120 }]);
+    await waitFor(() => expect(screen.getByText(/parfait/i)).toBeInTheDocument());
+  });
+
+  it("gère l'absence de mot trouvé", () => {
+    renderLongest([]);
+    expect(screen.getByText("aucun")).toBeInTheDocument();
+  });
+});

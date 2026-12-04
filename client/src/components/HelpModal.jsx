@@ -11,9 +11,11 @@ const PANELS = [
   { img: "/help/04-bonus.svg", title: "Cases bonus", caption: "DL/TL multiplient la lettre (×2, ×3), DW/TW multiplient le mot entier." },
   { img: "/help/05-longueur.svg", title: "Les longs mots paient", caption: "Bonus de longueur : +5 à 5 lettres, +10 à 6, +15 à 7, +20 à 8 et plus." },
   { img: "/help/06-chrono.svg", title: "2 minutes", caption: "Trouve un max de mots avant la fin du chrono." },
-  { img: "/help/07-modes.svg", title: "Cinq façons de jouer", caption: "Normal (2 min), Bombe (1 min), Défi du jour, 1v1 avec un ami, et Entraînement (5 min, sans classement)." },
+  { img: "/help/07-modes.svg", title: "Six façons de jouer", caption: "Normal (2 min), Bombe (1 min), Défi du jour, 1v1 avec un ami, Entraînement (5 min) et Mot le plus long (2 min). Les deux derniers sont sans classement." },
   { img: "/help/08-indice.svg", title: "Un coup de pouce", caption: "L'ampoule révèle un mot que tu n'as pas trouvé. Elle coûte 50 points." },
   { img: "/help/09-robots.svg", title: "Bats les robots", caption: "4 robots jouent la même grille en direct. Dépasse-les !" },
+  { img: "/help/10-robot-solveur.svg", title: "Le robot te montre la solution", caption: "À la fin d'une partie, un robot repasse sa meilleure solution tuile par tuile pour que tu voies ce que tu as raté." },
+  { img: "/help/11-dictionnaire.svg", title: "Comment on vérifie un mot", caption: "Le dictionnaire est un meuble à tiroirs : chaque lettre ouvre le tiroir suivant, et un mot est valide si le dernier tiroir est un mot complet." },
 ];
 
 export function HelpModal({ open, onClose }) {

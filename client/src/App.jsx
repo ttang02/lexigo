@@ -58,6 +58,7 @@ export default function App() {
               onPlayBombe={() => startGame("bombe")}
               onPlayDaily={() => startGame("daily")}
               onPlayTraining={() => startGame("training")}
+              onPlayLongest={() => startGame("longest")}
               onPlayMulti={() => setScreen("multi")}
               onLeaderboard={() => setScreen("leaderboard")}
             />
@@ -74,7 +75,7 @@ export default function App() {
               total={gameResult.total}
               gridId={gameResult.gridId}
               mode={gameMode}
-              allowSubmit={gameMode !== "training"}
+              allowSubmit={gameMode !== "training" && gameMode !== "longest"}
               bots={gameResult.bots}
               words={gameResult.words}
               onRestart={() => setScreen("game")}

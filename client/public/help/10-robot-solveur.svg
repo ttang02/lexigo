@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Un traceur à portique repasse la solution du robot, tuile par tuile">
+  <title>Un traceur à portique repasse la solution du robot, tuile par tuile</title>
+  <defs>
+    <radialGradient id="bg" cx=".5" cy="0" r="1.1"><stop offset="0" stop-color="#3A1F80"/><stop offset=".6" stop-color="#1B1240"/><stop offset="1" stop-color="#0F0B1F"/></radialGradient>
+    <linearGradient id="g0" x1="0" x2="1"><stop offset="0" stop-color="#b7b9bc"/><stop offset=".55" stop-color="#9c9d9f"/><stop offset="1" stop-color="#858688"/></linearGradient>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .dash { stroke-dasharray: 3 2.4; animation: flow 1.4s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -5.4; } }
+      .bob { animation: bob 2.4s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4.05px); } }
+      .press { animation: press 1.8s ease-in-out infinite; }
+      @keyframes press { 0%,60%,100% { transform: translateY(0); } 75% { transform: translateY(3.8px); } }
+      .spin { transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .blink { animation: blink 2.6s ease-in-out infinite; }
+      @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+    }
+    
+  </style>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g transform="translate(384.65 145.21)">
+    <ellipse cx="15.35" cy="124.1" rx="237.2" ry="136.95" fill="#000" opacity=".2"/>
+    <polygon points="-210.56,103.84 52.64,255.79 52.64,245.66 -210.56,93.71" fill="#181237" stroke="#090715" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="241.26,146.89 52.64,255.79 52.64,245.66 241.26,136.76" fill="#110d28" stroke="#090715" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-21.93,-15.2 241.26,136.76 52.64,245.66 -210.56,93.71" fill="#3e375f" stroke="#090715" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-51.54,12.03 -36.19,20.89 -36.19,-57.62 -51.54,-66.48" fill="#564a9a" stroke="#201c3a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-18.64,10.76 -36.19,20.89 -36.19,-57.62 -18.64,-67.75" fill="#3e356f" stroke="#201c3a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-34,-76.61 -18.64,-67.75 -36.19,-57.62 -51.54,-66.48" fill="#8073c9" stroke="#201c3a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-157.92,96.24 0,187.41 0,174.75 -157.92,83.58" fill="#15102d" stroke="#080611" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="157.92,96.24 0,187.41 0,174.75 157.92,83.58" fill="#0f0c20" stroke="#080611" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="0,-7.6 157.92,83.58 0,174.75 -157.92,83.58" fill="#3a3554" stroke="#080611" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-32.9,18.99 0,37.99 0,12.66 -32.9,-6.33" fill="#c48e16" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="32.9,18.99 0,37.99 0,12.66 32.9,-6.33" fill="#8e6710" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="0,-25.33 32.9,-6.33 0,12.66 -32.9,-6.33" fill="#f6bd3b" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="0,-22.03 27.2,-6.33 0,9.37 -27.2,-6.33" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 0 -25.32588)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#3B2A00">M</text></g>
+    <polygon points="4.39,40.52 37.29,59.52 37.29,34.19 4.39,15.2" fill="#c48e16" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="70.19,40.52 37.29,59.52 37.29,34.19 70.19,15.2" fill="#8e6710" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="37.29,-3.8 70.19,15.2 37.29,34.19 4.39,15.2" fill="#f6bd3b" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="37.29,-0.51 64.48,15.2 37.29,30.9 10.09,15.2" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 37.28586 -3.79888)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#3B2A00">E</text></g>
+    <polygon points="-70.19,40.52 -37.29,59.52 -37.29,34.19 -70.19,15.2" fill="#c48e16" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-4.39,40.52 -37.29,59.52 -37.29,34.19 -4.39,15.2" fill="#8e6710" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-37.29,-3.8 -4.39,15.2 -37.29,34.19 -70.19,15.2" fill="#f6bd3b" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-37.29,-0.51 -10.09,15.2 -37.29,30.9 -64.48,15.2" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 -37.28586 -3.79888)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#3B2A00">A</text></g>
+    <polygon points="41.67,62.05 74.57,81.04 74.57,68.38 41.67,49.39" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="107.47,62.05 74.57,81.04 74.57,68.38 107.47,49.39" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="74.57,30.39 107.47,49.39 74.57,68.38 41.67,49.39" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="74.57,33.68 101.77,49.39 74.57,65.09 47.37,49.39" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 74.57172 30.391060000000003)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">L</text></g>
+    <polygon points="-32.9,62.05 0,81.04 0,68.38 -32.9,49.39" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="32.9,62.05 0,81.04 0,68.38 32.9,49.39" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="0,30.39 32.9,49.39 0,68.38 -32.9,49.39" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="0,33.68 27.2,49.39 0,65.09 -27.2,49.39" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 0 30.391060000000003)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">O</text></g>
+    <polygon points="-107.47,62.05 -74.57,81.04 -74.57,55.72 -107.47,36.72" fill="#c48e16" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-41.67,62.05 -74.57,81.04 -74.57,55.72 -41.67,36.72" fill="#8e6710" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-74.57,17.73 -41.67,36.72 -74.57,55.72 -107.47,36.72" fill="#f6bd3b" stroke="#4a3508" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-74.57,21.02 -47.37,36.72 -74.57,52.42 -101.77,36.72" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 -74.57172 17.72812)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#3B2A00">R</text></g>
+    <polygon points="78.96,83.58 111.86,102.57 111.86,89.91 78.96,70.91" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="144.76,83.58 111.86,102.57 111.86,89.91 144.76,70.91" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="111.86,51.92 144.76,70.91 111.86,89.91 78.96,70.91" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="111.86,55.21 139.05,70.91 111.86,86.61 84.66,70.91" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 111.85758 51.91806)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">I</text></g>
+    <polygon points="4.39,83.58 37.29,102.57 37.29,89.91 4.39,70.91" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="70.19,83.58 37.29,102.57 37.29,89.91 70.19,70.91" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="37.29,51.92 70.19,70.91 37.29,89.91 4.39,70.91" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="37.29,55.21 64.48,70.91 37.29,86.61 10.09,70.91" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 37.28586 51.91806)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">T</text></g>
+    <polygon points="-70.19,83.58 -37.29,102.57 -37.29,89.91 -70.19,70.91" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-4.39,83.58 -37.29,102.57 -37.29,89.91 -4.39,70.91" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-37.29,51.92 -4.39,70.91 -37.29,89.91 -70.19,70.91" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-37.29,55.21 -10.09,70.91 -37.29,86.61 -64.48,70.91" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 -37.28586 51.91806)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">N</text></g>
+    <polygon points="-144.76,83.58 -111.86,102.57 -111.86,89.91 -144.76,70.91" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-78.96,83.58 -111.86,102.57 -111.86,89.91 -78.96,70.91" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-111.86,51.92 -78.96,70.91 -111.86,89.91 -144.76,70.91" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-111.86,55.21 -84.66,70.91 -111.86,86.61 -139.05,70.91" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 -111.85758 51.91806)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">D</text></g>
+    <polygon points="41.67,105.1 74.57,124.1 74.57,111.43 41.67,92.44" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="107.47,105.1 74.57,124.1 74.57,111.43 107.47,92.44" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="74.57,73.45 107.47,92.44 74.57,111.43 41.67,92.44" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="74.57,76.74 101.77,92.44 74.57,108.14 47.37,92.44" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 74.57172 73.44507)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">G</text></g>
+    <polygon points="-32.9,105.1 0,124.1 0,111.43 -32.9,92.44" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="32.9,105.1 0,124.1 0,111.43 32.9,92.44" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="0,73.45 32.9,92.44 0,111.43 -32.9,92.44" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="0,76.74 27.2,92.44 0,108.14 -27.2,92.44" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 0 73.44507)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">C</text></g>
+    <polygon points="-107.47,105.1 -74.57,124.1 -74.57,111.43 -107.47,92.44" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-41.67,105.1 -74.57,124.1 -74.57,111.43 -41.67,92.44" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-74.57,73.45 -41.67,92.44 -74.57,111.43 -107.47,92.44" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-74.57,76.74 -47.37,92.44 -74.57,108.14 -101.77,92.44" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 -74.57172 73.44507)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">U</text></g>
+    <polygon points="4.39,126.63 37.29,145.62 37.29,132.96 4.39,113.97" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="70.19,126.63 37.29,145.62 37.29,132.96 70.19,113.97" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="37.29,94.97 70.19,113.97 37.29,132.96 4.39,113.97" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="37.29,98.26 64.48,113.97 37.29,129.67 10.09,113.97" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 37.28586 94.97207)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">S</text></g>
+    <polygon points="-70.19,126.63 -37.29,145.62 -37.29,132.96 -70.19,113.97" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-4.39,126.63 -37.29,145.62 -37.29,132.96 -4.39,113.97" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-37.29,94.97 -4.39,113.97 -37.29,132.96 -70.19,113.97" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-37.29,98.26 -10.09,113.97 -37.29,129.67 -64.48,113.97" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 -37.28586 94.97207)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">P</text></g>
+    <polygon points="-32.9,148.16 0,167.15 0,154.49 -32.9,135.49" fill="#261f46" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="32.9,148.16 0,167.15 0,154.49 32.9,135.49" fill="#1b1732" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="0,116.5 32.9,135.49 0,154.49 -32.9,135.49" fill="#4c456f" stroke="#0e0c1a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="0,119.79 27.2,135.49 0,151.2 -27.2,135.49" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 0 116.49907)"><text x="7.5" y="7.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.3" fill="#F4F1FF">E</text></g>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 0 -25.70577)"><line  x1="7.5" y1="35.7" x2="7.5" y2="30.3" stroke="#4C1D95" stroke-width="2.2" stroke-linecap="round"/><line  x1="7.5" y1="18.7" x2="7.5" y2="13.3" stroke="#4C1D95" stroke-width="2.2" stroke-linecap="round"/><line  x1="13.3" y1="7.5" x2="18.7" y2="7.5" stroke="#4C1D95" stroke-width="2.2" stroke-linecap="round"/><line class="dash" x1="7.5" y1="35.7" x2="7.5" y2="30.3" stroke="#FDE68A" stroke-width="0.8" stroke-linecap="round"/><line class="dash" x1="7.5" y1="18.7" x2="7.5" y2="13.3" stroke="#FDE68A" stroke-width="0.8" stroke-linecap="round"/><line class="dash" x1="13.3" y1="7.5" x2="18.7" y2="7.5" stroke="#FDE68A" stroke-width="0.8" stroke-linecap="round"/></g>
+    <polygon points="128.31,115.87 143.66,124.73 143.66,46.22 128.31,37.36" fill="#564a9a" stroke="#201c3a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="161.21,114.6 143.66,124.73 143.66,46.22 161.21,36.09" fill="#3e356f" stroke="#201c3a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="145.85,27.23 161.21,36.09 143.66,46.22 128.31,37.36" fill="#8073c9" stroke="#201c3a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-47.16,-69.01 148.05,43.69 148.05,33.56 -47.16,-79.14" fill="#7262b8" stroke="#2b2545" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="156.82,38.62 148.05,43.69 148.05,33.56 156.82,28.49" fill="#524785" stroke="#2b2545" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="-38.38,-84.21 156.82,28.49 148.05,33.56 -47.16,-79.14" fill="#9e8dea" stroke="#2b2545" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="14.26,-18.36 38.38,-4.43 38.38,-27.23 14.26,-41.15" fill="#2f2a52" stroke="#12101f" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="60.32,-17.09 38.38,-4.43 38.38,-27.23 60.32,-39.89" fill="#221f3b" stroke="#12101f" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="36.19,-53.82 60.32,-39.89 38.38,-27.23 14.26,-41.15" fill="#56517b" stroke="#12101f" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="36.19,-50.53 54.61,-39.89 38.38,-30.52 19.96,-41.15" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <path d="M32.32 -6.84 L32.32 27.35 A4.96 2.87 0 0 0 42.25 27.35 L42.25 -6.84 Z" fill="url(#g0)" stroke="#454547" stroke-width="0.41"/>
+    <ellipse cx="37.29" cy="-6.84" rx="4.96" ry="2.87" fill="#e9eaee" stroke="#454547" stroke-width="0.41"/>
+    <polygon points="48.91,183.23 54.61,186.53 54.61,168.8 48.91,165.5" fill="#593b9e" stroke="#21163b" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="61.63,182.47 54.61,186.53 54.61,168.8 61.63,164.74" fill="#402b72" stroke="#21163b" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="55.93,161.45 61.63,164.74 54.61,168.8 48.91,165.5" fill="#8363cd" stroke="#21163b" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="80.49,201.47 86.2,204.76 86.2,187.03 80.49,183.74" fill="#593b9e" stroke="#21163b" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="93.21,200.71 86.2,204.76 86.2,187.03 93.21,182.98" fill="#402b72" stroke="#21163b" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="87.51,179.69 93.21,182.98 86.2,187.03 80.49,183.74" fill="#8363cd" stroke="#21163b" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="42.77,201.97 66.9,215.9 66.9,188.04 42.77,174.12" fill="#6f4ac5" stroke="#2a1c4a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="88.83,203.24 66.9,215.9 66.9,188.04 88.83,175.38" fill="#51358f" stroke="#2a1c4a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="64.7,161.45 88.83,175.38 66.9,188.04 42.77,174.12" fill="#9b73f7" stroke="#2a1c4a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="64.7,164.74 83.13,175.38 66.9,184.75 48.47,174.12" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 -2.19329 1.26629 64.70194000000001 161.45251000000002)"><rect x="2.6" y="2.4" width="5.8" height="5.2" rx="1" fill="#5a3ca0" opacity=".8"/></g>
+    <polygon points="62.29,154.49 65.8,156.51 65.8,143.85 62.29,141.82" fill="#a2aab4" stroke="#3d4044" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="69.31,154.49 65.8,156.51 65.8,143.85 69.31,141.82" fill="#767c83" stroke="#3d4044" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="65.8,139.8 69.31,141.82 65.8,143.85 62.29,141.82" fill="#d2dbe5" stroke="#3d4044" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="47.16,174.12 66.9,185.51 66.9,165.25 47.16,153.85" fill="#8061c6" stroke="#30244a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="84.44,175.38 66.9,185.51 66.9,165.25 84.44,155.12" fill="#5d4690" stroke="#30244a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="64.7,143.72 84.44,155.12 66.9,165.25 47.16,153.85" fill="#ad8cf9" stroke="#30244a" stroke-width="0.41" stroke-linejoin="round"/>
+    <polygon points="64.7,147.02 78.74,155.12 66.9,161.96 52.86,153.85" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="0.3"/>
+    <g transform="matrix(2.19329 1.26629 0 -2.5325900000000003 47.15565 174.11545999999998)"><circle cx="2.9" cy="4.3" r="1.35" fill="#FDE68A"/><circle cx="6.1" cy="4.3" r="1.35" fill="#FDE68A"/><rect x="2.8" y="1.4" width="3.4" height=".8" rx=".4" fill="#1A1438" opacity=".7"/></g>
+    <circle cx="65.8" cy="139.29" r="4.05" fill="#FB7185"/>
+  </g>
+</svg>

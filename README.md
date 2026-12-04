@@ -8,13 +8,14 @@ Implémentation web du jeu de mots **Lexigo** en français. Trouve un maximum de
 - **Sélection au glissé** (souris / tactile) avec tracé SVG reliant les tuiles, flash de validation et score flottant
 - **Validation serveur** : dictionnaire français chargé en Trie en mémoire, vérification du chemin (adjacence, pas de réutilisation)
 - **Timer 2 min**, score en direct, légende des bonus repliable
-- **Modes de jeu** : Normal (2 min), **Bombe** (60 s), **Défi du jour** (même grille pour tous), **1v1** entre amis et **Entraînement**
+- **Modes de jeu** : Normal (2 min), **Bombe** (60 s), **Défi du jour** (même grille pour tous), **1v1** entre amis, **Entraînement** et **Mot le plus long**
 - **Mode Entraînement** : 5 minutes, score jamais envoyé au classement ; l'écran de fin révèle les 12 mots les plus rentables que tu as manqués (côté client uniquement)
+- **Mode Mot le plus long** : 2 minutes, sans classement ; l'écran de fin compare ton plus long mot au plus long possible sur la grille
 - **Écran de fin animé** : score révélé, rang parmi les joueurs, ghost buttons de navigation
 - **Robot replay** : solution optimale rejouée en surbrillance progressive, mot par mot
 - **Leaderboard persistant** (SQLite, upsert par pseudo) avec podium du top 3
 - **PWA** : icônes (any + maskable), apple-touch-icon et image de partage Open Graph
-- **Guide « Comment jouer »** illustré par 9 figures isométriques SVG
+- **Guide « Comment jouer »** illustré par 11 figures isométriques SVG
 - **Accessibilité** : focus visible, respect de `prefers-reduced-motion`, ARIA sur la grille
 - **Gestion d'erreur réseau** : reconnexion / retry sur les appels API
 
