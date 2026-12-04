@@ -9,7 +9,8 @@ function format(ms) {
 
 export function Timer({ remainingMs, totalMs, urgent = false }) {
   const reduced = usePrefersReducedMotion();
-  const danger = urgent || remainingMs <= 10_000;
+  const lastSeconds = remainingMs <= 10_000;
+  const danger = urgent || lastSeconds;
   const warn = !danger && remainingMs <= 30_000;
   const pct = Math.max(0, Math.min(100, (remainingMs / totalMs) * 100));
   const barColor = danger ? "bg-danger" : warn ? "bg-accent" : "bg-primary";
@@ -21,7 +22,8 @@ export function Timer({ remainingMs, totalMs, urgent = false }) {
         {danger && <span aria-hidden="true">⚠ </span>}
         {format(remainingMs)}
       </div>
-      {danger && (
+      {/* Le style « danger » du mode Bombe est permanent ; l'annonce, elle, ne vaut que pour les 10 dernières secondes. */}
+      {lastSeconds && (
         <span className="sr-only" role="status" aria-live="assertive">
           Plus que dix secondes
         </span>
